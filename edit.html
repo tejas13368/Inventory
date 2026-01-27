@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Edit Product - Digital Ledger</title>
+</head>
+<body>
+    <div class="ledger-box">
+        <h1>Edit Product Details</h1>
+        
+        <form action="/update" method="POST">
+            <input type="hidden" name="id" value="{{ product.id }}">
+            
+            <div style="margin-bottom: 15px;">
+                <label>Item Name:</label><br>
+                <input type="text" name="name" value="{{ product.name }}" required style="width: 100%;">
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label>Batch ID:</label><br>
+                <input type="text" name="batch" value="{{ product.batch_no }}" required style="width: 100%;">
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label>Price ($):</label><br>
+                <input type="number" name="price" step="0.01" value="{{ product.price }}" required style="width: 100%;">
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label>Stock Quantity:</label><br>
+                <input type="number" name="quantity" value="{{ product.quantity }}" required style="width: 100%;">
+            </div>
+            
+            <button type="submit">Update Product</button>
+            <a href="/" style="margin-left: 15px; text-decoration: none; color: #555;">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>
